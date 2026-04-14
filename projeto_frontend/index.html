@@ -1,0 +1,672 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#667eea">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <title>PharmaStock</title>
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+
+    <!-- Estilos -->
+  <link rel="stylesheet" href="./Style/style.css" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+  <!-- Container de Notificações -->
+  <div id="notificationContainer" class="notification-container"></div>
+
+  <!-- Loading Overlay -->
+  <div id="loadingOverlay" class="loading-overlay" style="display: none;">
+    <div class="spinner"></div>
+    <p>Carregando...</p>
+  </div>
+
+  <div class="container">
+    <!-- ===========================
+         TELA DE LOGIN
+         =========================== -->
+    <div id="loginScreen" class="screen active">
+      <div class="card login-card">
+        <img src="./Img/logo1.png" alt="Logo PharmaStock" class="logo" />
+        <h1>PharmaStock</h1>
+
+        <form id="loginForm">
+          <div class="form-group">
+            <label for="loginCompany">Empresa</label>
+            <div class="input-icon1">
+              <i class="fas fa-building" aria-hidden="true"></i>
+              <select id="loginCompany" required aria-required="true">
+                <option value="">Selecione uma empresa</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="loginUser">Usuário</label>
+            <div class="input-icon">
+              <i class="fas fa-user" aria-hidden="true"></i>
+              <input 
+                type="text" 
+                id="loginUser" 
+                placeholder="Digite seu usuário" 
+                required 
+                aria-required="true"
+                autocomplete="username"
+              />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="loginPassword">Senha</label>
+            <div class="input-icon password-field">
+              <i class="fas fa-lock" aria-hidden="true"></i>
+              <input 
+                type="password" 
+                id="loginPassword" 
+                placeholder="Digite sua senha" 
+                required 
+                aria-required="true"
+                autocomplete="current-password"
+              />
+              <button 
+                type="button" 
+                class="toggle-password" 
+                aria-label="Mostrar senha"
+                data-target="loginPassword"
+              >
+                <i class="fas fa-eye"></i>
+              </button>
+            </div>
+          </div>
+
+          <button type="submit" class="btn" id="loginBtn">Entrar</button>
+        </form>
+
+        <div class="cadastrar-links">
+          <a href="#" id="linkRegisterCompany" class="left-link">Cadastrar Empresa</a> |
+          <a href="#" id="linkRegisterUser" class="right-link">Cadastrar Usuário</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===========================
+         TELA DE CADASTRO DE EMPRESA
+         =========================== -->
+    <div id="registerCompanyScreen" class="screen">
+      <div class="card register-card">
+        <h1>📋 Cadastrar Empresa</h1>
+        <form id="companyForm">
+          <div class="form-group">
+            <label for="companyName">Nome da Empresa</label>
+            <input 
+              type="text" 
+              id="companyName" 
+              required 
+              aria-required="true"
+              minlength="3"
+              placeholder="Digite o nome da empresa"
+            />
+          </div>
+
+          <div class="form-group checkbox-group">
+            <label class="checkbox-label">
+              <input type="checkbox" id="acceptTermsCompany" required aria-required="true" />
+              <span>Li e aceito os <a href="#" id="showTermsCompany" class="terms-link" aria-label="Abrir termos de uso">Termos de Uso</a></span>
+            </label>
+          </div>
+
+          <button type="submit" class="btn">Cadastrar Empresa</button>
+          <button type="button" class="btn btn-secondary" id="backToLoginFromCompany">Voltar</button>
+        </form>
+      </div>
+    </div>
+
+    <!-- ===========================
+         TELA DE CADASTRO DE USUÁRIO
+         =========================== -->
+    <div id="registerUserScreen" class="screen">
+      <div class="card register-card">
+        <h1>👤 Cadastrar Usuário</h1>
+        <form id="userForm">
+          <div class="form-group">
+            <label for="userName">Nome do Usuário</label>
+            <input 
+              type="text" 
+              id="userName" 
+              required 
+              aria-required="true"
+              minlength="3"
+              placeholder="Digite o nome do usuário"
+              autocomplete="name"
+            />
+          </div>
+
+          <div class="form-group">
+            <label for="userPassword">Senha</label>
+            <div class="input-icon password-field">
+              <i class="fas fa-lock" aria-hidden="true"></i>
+              <input 
+                type="password" 
+                id="userPassword" 
+                required 
+                aria-required="true"
+                minlength="8"
+                placeholder="Mínimo 8 caracteres"
+                autocomplete="new-password"
+                title="A senha deve ter no mínimo 8 caracteres"
+              />
+              <button 
+                type="button" 
+                class="toggle-password" 
+                aria-label="Mostrar senha"
+                data-target="userPassword"
+              >
+                <i class="fas fa-eye"></i>
+              </button>
+            </div>
+            
+            <!-- Indicador de força da senha -->
+            <div class="password-strength" id="userPasswordStrength">
+              <div class="strength-bar">
+                <div class="strength-fill"></div>
+              </div>
+              <div class="strength-text">
+                <i class="fas fa-circle-notch"></i>
+                <span>Digite uma senha</span>
+              </div>
+            </div>
+
+            <!-- Checklist de requisitos -->
+            <div class="password-requirements" id="userPasswordRequirements">
+              <strong style="display: block; margin-bottom: 8px; color: #4a5568;">
+                <i class="fas fa-shield-alt"></i> Requisitos da senha:
+              </strong>
+              <ul>
+                <li data-requirement="length">
+                  <i class="far fa-circle"></i>
+                  <span>Mínimo de 8 caracteres</span>
+                </li>
+                <li data-requirement="uppercase">
+                  <i class="far fa-circle"></i>
+                  <span>Pelo menos uma letra maiúscula</span>
+                </li>
+                <li data-requirement="lowercase">
+                  <i class="far fa-circle"></i>
+                  <span>Pelo menos uma letra minúscula</span>
+                </li>
+                <li data-requirement="number">
+                  <i class="far fa-circle"></i>
+                  <span>Pelo menos um número</span>
+                </li>
+                <li data-requirement="special">
+                  <i class="far fa-circle"></i>
+                  <span>Pelo menos um caractere especial (!@#$%^&*)</span>
+                </li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="userCompany">Empresa</label>
+            <select id="userCompany" required aria-required="true">
+              <option value="">Selecione uma empresa</option>
+            </select>
+          </div>
+
+          <div class="form-group checkbox-group">
+            <label class="checkbox-label">
+              <input type="checkbox" id="acceptTermsUser" required aria-required="true" />
+              <span>Li e aceito os <a href="#" id="showTermsUser" class="terms-link" aria-label="Abrir termos de uso">Termos de Uso</a></span>
+            </label>
+          </div>
+
+          <button type="submit" class="btn">Cadastrar Usuário</button>
+          <button type="button" class="btn btn-secondary" id="backToLoginFromUser">Voltar</button>
+        </form>
+      </div>
+    </div>
+
+    <!-- ===========================
+         DASHBOARD PRINCIPAL
+         =========================== -->
+    <div id="dashboardScreen" class="screen">
+      <div class="navigation">
+        <div class="user-info">
+          <strong id="currentCompanyName"></strong>
+          <p id="nav-text">Sistema de Gerenciamento PharmaStock</p>
+        </div>
+
+        <div class="header-actions">
+          <button 
+            class="user-btn" 
+            id="btnUsersScreen" 
+            title="Gerenciar Usuários"
+            aria-label="Gerenciar Usuários"
+          >
+            <i class="fa-solid fa-users" aria-hidden="true"></i>
+          </button>
+
+          <div class="profile-section">
+            <div class="profile-btn" id="profileBtn" role="button" tabindex="0" aria-label="Abrir menu do perfil">
+              <span id="userInitial">U</span>
+            </div>
+            <div class="profile-dropdown" id="profileDropdown" role="menu" aria-hidden="true">
+              <div class="profile-info">
+                <div class="profile-name" id="dropdownUserName"></div>
+                <div class="profile-company" id="dropdownCompanyName"></div>
+              </div>
+              <button class="logout-btn" id="logoutBtn" role="menuitem">
+                <i class="fas fa-sign-out-alt" aria-hidden="true"></i>
+                Sair
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="stats">
+        <div class="stat-card">
+          <span class="stat-number" id="totalProducts">0</span>
+          <span class="stat-label">Total de Produtos</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-number" id="totalValue">R$ 0,00</span>
+          <span class="stat-label">Valor Total</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-number" id="expiredCount">0</span>
+          <span class="stat-label">Produtos Vencidos</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-number" id="expiringSoonCount">0</span>
+          <span class="stat-label">Vencendo em 30 dias</span>
+        </div>
+      </div>
+
+      <div class="card dashboard-card">
+        <h2>📦 Adicionar Produto</h2>
+        <form id="productForm">
+          <div class="form-row">
+            <div class="form-group">
+              <label for="productName">Nome do Produto</label>
+              <input type="text" id="productName" required aria-required="true" />
+            </div>
+            <div class="form-group">
+              <label for="productLot">Lote</label>
+              <input type="text" id="productLot" required aria-required="true" />
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="productQuantity">Quantidade</label>
+              <input type="number" id="productQuantity" required aria-required="true" min="1" />
+            </div>
+            <div class="form-group">
+              <label for="productPrice">Valor (R$)</label>
+              <input type="number" id="productPrice" required aria-required="true" min="0" step="0.01" />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="productExpiry">Data de Vencimento</label>
+            <input type="date" id="productExpiry" required aria-required="true" />
+          </div>
+
+          <button type="submit" class="btn" id="productSubmitBtn">Adicionar Produto</button>
+          <button type="button" class="btn btn-secondary" id="cancelEditBtn" style="display: none;">Cancelar</button>
+        </form>
+      </div>
+
+      <div class="card dashboard-card">
+        <h2>📋 Estoque</h2>
+        <div class="table-container">
+          <div id="productsTable"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===========================
+         TELA DE USUÁRIOS
+         =========================== -->
+    <div id="usersScreen" class="screen">
+      <div class="navigation">
+        <div class="user-info"><strong id="currentCompanyNameUsers"></strong></div>
+
+        <div class="header-actions">
+          <button 
+            class="user-btn" 
+            id="backToDashboard" 
+            title="Voltar ao Dashboard"
+            aria-label="Voltar ao Dashboard"
+          >
+            <i class="fas fa-arrow-left" aria-hidden="true"></i>
+          </button>
+          <div class="profile-section">
+            <div class="profile-btn" id="profileBtnUsers" role="button" tabindex="0" aria-label="Abrir menu do perfil">
+              <span id="userInitialUsers">U</span>
+            </div>
+            <div class="profile-dropdown" id="profileDropdownUsers" role="menu" aria-hidden="true">
+              <div class="profile-info">
+                <div class="profile-name" id="dropdownUserNameUsers"></div>
+                <div class="profile-company" id="dropdownCompanyNameUsers"></div>
+              </div>
+              <button class="logout-btn" id="logoutBtnUsers" role="menuitem">
+                <i class="fas fa-sign-out-alt" aria-hidden="true"></i>
+                Sair
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card dashboard-card">
+        <div class="users-header">
+          <div class="users-header-content">
+            <div>
+              <h2>👥 Gerenciar Usuários</h2>
+              <p class="users-subtitle">Gerencie os usuários da sua empresa</p>
+            </div>
+            <div class="users-actions" id="adminActions" style="display: none;">
+              <button class="btn btn-success" id="openAddUserModal" aria-label="Adicionar novo usuário">
+                <i class="fas fa-user-plus" aria-hidden="true"></i>
+                Adicionar Usuário
+              </button>
+            </div>
+          </div>
+        </div>
+        <div class="table-container"><div id="usersTable"></div></div>
+      </div>
+    </div>
+
+    <!-- ===========================
+         PAINEL DE DESENVOLVEDORES PHARMASTOCK
+         =========================== -->
+    <section id="devPanelScreen" class="screen">
+      <div class="navigation1">
+        <div class="user-info">
+          <strong>Painel de Desenvolvedores</strong>
+          <p id="nav-text-dev">Acesso Administrativo completo ao Sistema</p>
+            <div class="tags">
+                <span class="tag tag-blue">
+                    <div class="icon-tags">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-braces" viewBox="0 0 16 16">
+                        <path d="M2.114 8.063V7.9c1.005-.102 1.497-.615 1.497-1.6V4.503c0-1.094.39-1.538 1.354-1.538h.273V2h-.376C3.25 2 2.49 2.759 2.49 4.352v1.524c0 1.094-.376 1.456-1.49 1.456v1.299c1.114 0 1.49.362 1.49 1.456v1.524c0 1.593.759 2.352 2.372 2.352h.376v-.964h-.273c-.964 0-1.354-.444-1.354-1.538V9.663c0-.984-.492-1.497-1.497-1.6M13.886 7.9v.163c-1.005.103-1.497.616-1.497 1.6v1.798c0 1.094-.39 1.538-1.354 1.538h-.273v.964h.376c1.613 0 2.372-.759 2.372-2.352v-1.524c0-1.094.376-1.456 1.49-1.456V7.332c-1.114 0-1.49-.362-1.49-1.456V4.352C13.51 2.759 12.75 2 11.138 2h-.376v.964h.273c.964 0 1.354.444 1.354 1.538V6.3c0 .984.492 1.497 1.497 1.6"/>
+                    </svg>
+                    Desenvolvedor</span>
+                </div>
+                <span class="tag tag-red">
+                    <div class="icon-tags">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-shield-fill" viewBox="0 0 16 16">
+                        <path d="M5.072.56C6.157.265 7.31 0 8 0s1.843.265 2.928.56c1.11.3 2.229.655 2.887.87a1.54 1.54 0 0 1 1.044 1.262c.596 4.477-.787 7.795-2.465 9.99a11.8 11.8 0 0 1-2.517 2.453 7 7 0 0 1-1.048.625c-.28.132-.581.24-.829.24s-.548-.108-.829-.24a7 7 0 0 1-1.048-.625 11.8 11.8 0 0 1-2.517-2.453C1.928 10.487.545 7.169 1.141 2.692A1.54 1.54 0 0 1 2.185 1.43 63 63 0 0 1 5.072.56"/>
+                    </svg>
+                </div>
+                    Super-Admin</span>
+            </div>
+        </div>
+        <div class="icon-box">
+            <svg xmlns="http://www.w3.org/2000/svg" width="38" height="38"
+                fill="currentColor" class="bi bi-code-slash" viewBox="0 0 16 16"
+                color="#ffffff">
+            <path d="M10.478 1.647a.5.5 0 1 0-.956-.294l-4 13a.5.5 0 0 0 .956.294zM4.854 4.146a.5.5 0 0 1 0 .708L1.707 8l3.147 3.146a.5.5 0 0 1-.708.708l-3.5-3.5a.5.5 0 0 1 0-.708l3.5-3.5a.5.5 0 0 1 .708 0m6.292 0a.5.5 0 0 0 0 .708L14.293 8l-3.147 3.146a.5.5 0 0 0 .708.708l3.5-3.5a.5.5 0 0 0 0-.708l-3.5-3.5a.5.5 0 0 0-.708 0"/>
+            </svg>
+        </div>
+        <div class="header-actions">
+          <div class="profile-section">
+            <div class="profile-btn" id="profileBtnDev" role="button" tabindex="0" aria-label="Abrir menu do perfil">
+              <span id="userInitialDev">U</span>
+            </div>
+            <div class="profile-dropdown" id="profileDropdownDev" role="menu" aria-hidden="true">
+              <div class="profile-info">
+                <div class="profile-name" id="dropdownUserNameDev"></div>
+                <div class="profile-company" id="dropdownCompanyNameDev"></div>
+              </div>
+              <button class="logout-btn" id="logoutBtnDev" role="menuitem">
+                <i class="fas fa-sign-out-alt" aria-hidden="true"></i>
+                Sair
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="tabs">
+        <button class="tab-btn active" id="tabCompanies">🏢 Empresas</button>
+        <button class="tab-btn" id="tabUsers">👥 Usuários</button>
+      </div>
+
+      <div class="tab-content active" id="companiesTab">
+        <div class="card dashboard-card">
+          <h2>🏢 Empresas Registradas</h2>
+          <p class="text-muted">Visualize e gerencie todas as empresas cadastradas</p>
+          <div class="table-container">
+            <table class="table" id="devCompaniesTable">
+              <thead>
+                <tr><th>ID</th><th>Nome</th><th>Ações</th></tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <div class="tab-content" id="usersTab">
+        <div class="card dashboard-card">
+          <h2>👥 Todos os Usuários do Sistema</h2>
+          <input 
+            type="text" 
+            id="searchUserInput" 
+            placeholder="Pesquisar por nome, empresa ou cargo..." 
+            class="search-input"
+            aria-label="Pesquisar usuários"
+          />
+          <div class="table-container">
+            <table class="table" id="devUsersTable">
+              <thead>
+                <tr><th>ID</th><th>Nome</th><th>Cargo</th><th>Empresa</th><th>Status</th><th>Ações</th></tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===========================
+         MODAL DE ADICIONAR USUÁRIO
+         =========================== -->
+    <div id="addUserModal" class="modal" style="display: none;" role="dialog" aria-modal="true" aria-labelledby="addUserModalTitle">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h3 id="addUserModalTitle">Adicionar Novo Usuário</h3>
+          <button class="modal-close" id="closeAddUserModalBtn" aria-label="Fechar modal">&times;</button>
+        </div>
+        <div class="modal-body">
+          <form id="addUserForm">
+            <div class="form-group">
+              <label for="newUserName">Nome do Usuário</label>
+              <input 
+                type="text" 
+                id="newUserName" 
+                required 
+                aria-required="true"
+                minlength="3"
+                placeholder="Digite o nome do usuário"
+              />
+            </div>
+
+            <div class="form-group">
+              <label for="newUserPassword">Senha</label>
+              <div class="input-icon password-field">
+                <i class="fas fa-lock" aria-hidden="true"></i>
+                <input 
+                  type="password" 
+                  id="newUserPassword" 
+                  required 
+                  aria-required="true"
+                  minlength="8"
+                  placeholder="Mínimo 8 caracteres"
+                  title="A senha deve ter no mínimo 8 caracteres"
+                />
+                <button 
+                  type="button" 
+                  class="toggle-password" 
+                  aria-label="Mostrar senha"
+                  data-target="newUserPassword"
+                >
+                  <i class="fas fa-eye"></i>
+                </button>
+              </div>
+              
+              <!-- Indicador de força da senha -->
+              <div class="password-strength" id="newUserPasswordStrength">
+                <div class="strength-bar">
+                  <div class="strength-fill"></div>
+                </div>
+                <div class="strength-text">
+                  <i class="fas fa-circle-notch"></i>
+                  <span>Digite uma senha</span>
+                </div>
+              </div>
+
+              <!-- Checklist de requisitos -->
+              <div class="password-requirements" id="newUserPasswordRequirements">
+                <strong style="display: block; margin-bottom: 8px; color: #4a5568;">
+                  <i class="fas fa-shield-alt"></i> Requisitos da senha:
+                </strong>
+                <ul>
+                  <li data-requirement="length">
+                    <i class="far fa-circle"></i>
+                    <span>Mínimo de 8 caracteres</span>
+                  </li>
+                  <li data-requirement="uppercase">
+                    <i class="far fa-circle"></i>
+                    <span>Pelo menos uma letra maiúscula</span>
+                  </li>
+                  <li data-requirement="lowercase">
+                    <i class="far fa-circle"></i>
+                    <span>Pelo menos uma letra minúscula</span>
+                  </li>
+                  <li data-requirement="number">
+                    <i class="far fa-circle"></i>
+                    <span>Pelo menos um número</span>
+                  </li>
+                  <li data-requirement="special">
+                    <i class="far fa-circle"></i>
+                    <span>Pelo menos um caractere especial (!@#$%^&*)</span>
+                  </li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="newUserRole">Cargo</label>
+              <select id="newUserRole" required aria-required="true">
+                <option value="">Selecione um cargo</option>
+                <option value="admin">Admin</option>
+                <option value="gerente">Gerente</option>
+                <option value="colaborador">Colaborador</option>
+              </select>
+            </div>
+
+            <div class="modal-actions">
+              <button type="submit" class="btn btn-success">Adicionar Usuário</button>
+              <button type="button" class="btn btn-secondary" id="cancelAddUserBtn">Cancelar</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===========================
+         MODAL DE TERMOS DE USO
+         =========================== -->
+    <div id="termsModal" class="modal" style="display: none;" role="dialog" aria-modal="true" aria-labelledby="termsModalTitle">
+      <div class="modal-content terms-modal-content">
+        <div class="modal-header">
+          <h3 id="termsModalTitle">📜 Termos de Uso - PharmaStock</h3>
+          <button class="modal-close" id="closeTermsModalBtn" aria-label="Fechar modal">&times;</button>
+        </div>
+        <div class="modal-body terms-modal-body">
+          <div class="terms-content">
+            <h4>1. Aceitação dos Termos</h4>
+            <p>Ao utilizar o sistema PharmaStock, você concorda com os termos e condições descritos neste documento. Caso não concorde, não utilize o sistema.</p>
+
+            <h4>2. Uso do Sistema</h4>
+            <p>O PharmaStock é um sistema de gerenciamento de estoque farmacêutico destinado ao controle de produtos, lotes, validades e valores. O usuário se compromete a:</p>
+            <ul>
+              <li>Utilizar o sistema apenas para fins legítimos e autorizados</li>
+              <li>Manter a confidencialidade de suas credenciais de acesso</li>
+              <li>Inserir informações precisas e atualizadas</li>
+              <li>Não compartilhar dados sensíveis da empresa com terceiros não autorizados</li>
+            </ul>
+
+            <h4>3. Responsabilidades do Usuário</h4>
+            <p>O usuário é responsável por:</p>
+            <ul>
+              <li>Garantir a precisão dos dados inseridos no sistema</li>
+              <li>Verificar regularmente os produtos com vencimento próximo</li>
+              <li>Manter backup regular dos dados importantes</li>
+              <li>Comunicar imediatamente qualquer uso não autorizado de sua conta</li>
+            </ul>
+
+            <h4>4. Privacidade e Proteção de Dados</h4>
+            <p>Respeitamos sua privacidade e nos comprometemos a proteger seus dados conforme a LGPD (Lei Geral de Proteção de Dados). Os dados são armazenados localmente no navegador e não são compartilhados com terceiros.</p>
+
+            <h4>5. Limitação de Responsabilidade</h4>
+            <p>O PharmaStock é fornecido "como está". Não nos responsabilizamos por:</p>
+            <ul>
+              <li>Perda de dados devido a problemas técnicos ou uso inadequado</li>
+              <li>Decisões comerciais tomadas com base nas informações do sistema</li>
+              <li>Danos diretos ou indiretos resultantes do uso do sistema</li>
+            </ul>
+
+            <h4>6. Modificações nos Termos</h4>
+            <p>Reservamos o direito de modificar estes termos a qualquer momento. Os usuários serão notificados sobre alterações significativas.</p>
+
+            <h4>7. Cancelamento de Conta</h4>
+            <p>O usuário pode solicitar o cancelamento de sua conta a qualquer momento. A empresa proprietária pode suspender ou cancelar contas que violem estes termos.</p>
+
+            <h4>8. Contato</h4>
+            <p>Para dúvidas ou suporte, entre em contato através dos canais oficiais da sua empresa.</p>
+
+            <p class="terms-date"><strong>Última atualização:</strong> Novembro de 2025</p>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button class="btn" id="acceptTermsBtn">Aceitar e Fechar</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===========================
+         MODAL DE SAÍDA DO PAINEL DEV
+         =========================== -->
+    <div id="devLogoutModal" class="modal" style="display: none;" role="dialog" aria-modal="true" aria-labelledby="devLogoutModalTitle">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h3 id="devLogoutModalTitle">Deseja realmente sair?</h3>
+          <button class="modal-close" id="closeDevLogoutModalBtn" aria-label="Fechar modal">&times;</button>
+        </div>
+        <div class="modal-body">
+          <p>Ao sair do Painel de Desenvolvedores, você voltará para a tela de login.</p>
+          <div class="modal-actions">
+            <button class="btn btn-danger" id="confirmDevLogoutBtn">Sair</button>
+            <button class="btn btn-secondary" id="cancelDevLogoutBtn">Cancelar</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Scripts -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/crypto-js/4.1.1/crypto-js.min.js" defer></script>
+  <script type="module" src="Script/main.js"></script>
+</body>
+</html>

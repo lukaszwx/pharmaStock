@@ -1,0 +1,24 @@
+[
+  {
+    "id": 1762120688823,
+    "name": "Matt",
+    "password": "dfd94fdc82559f4604786486809efddf7f79322cd964af1cc4ad4b845efc4667",
+    "role": "dev",
+    "companyId": null,
+    "banned": false,
+    "status": "ativo",
+    "createdAt": "2025-11-02T21:58:08.823Z",
+    "lastLogin": "2025-11-03T02:40:53.721Z"
+  },
+  {
+    "id": 1762122721490,
+    "name": "Teste",
+    "password": "dfd94fdc82559f4604786486809efddf7f79322cd964af1cc4ad4b845efc4667",
+    "role": "admin",
+    "companyId": 1758754533672,
+    "banned": false,
+    "status": "ativo",
+    "createdAt": "2025-11-02T22:32:01.490Z",
+    "lastLogin": "2025-11-03T00:33:27.521Z"
+  }
+]
