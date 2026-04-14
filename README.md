@@ -84,5 +84,5 @@ Tipo	Exemplo
 ## 👥 Contribuidores
 | Nome                | Função                              | GitHub                                     |
 | ------------------- | ----------------------------------- | ----------------------------------------   |
-| João Alberto | 💻 Dev Frontend + BackEnd           | [@jjoaonxx](https://github.com/jjoaonxx) |
+| João Alberto | 💻 Dev Frontend + BackEnd           | [@lukaszwx](https://github.com/lukaszwx) |
 
